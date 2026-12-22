@@ -6,11 +6,13 @@ function saveTask(){
 }
 
 function addTask() {
-    if (inputBox.value === '') {
+    if (inputBox.value.trim() === '') {
         alert("Enter The Un-Completed Task")
     } else {
         let li = document.createElement("li");
-        li.innerHTML = inputBox.value;
+        // textContent, not innerHTML: a task like "<img src=x onerror=...>"
+        // would otherwise run as code, and be saved and re-run on every visit.
+        li.textContent = inputBox.value;
         listContainer.appendChild(li);
         let span = document.createElement("span");
         span.innerHTML = "\u00d7";
